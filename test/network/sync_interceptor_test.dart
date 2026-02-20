@@ -4,7 +4,9 @@ import 'package:dio/dio.dart';
 import 'package:sync_guard/sync_guard.dart';
 
 class MockSyncManager extends Mock implements SyncManager {}
-class MockErrorInterceptorHandler extends Mock implements ErrorInterceptorHandler {}
+
+class MockErrorInterceptorHandler extends Mock
+    implements ErrorInterceptorHandler {}
 
 void main() {
   late MockSyncManager mockSyncManager;
@@ -35,15 +37,17 @@ void main() {
         type: DioExceptionType.connectionError,
       );
 
-      when(() => mockSyncManager.scheduleRetry(any())).thenAnswer((_) async => {});
+      when(() => mockSyncManager.scheduleRetry(any()))
+          .thenAnswer((_) async => {});
 
       // Use a completer or just a small delay because onError is void async
       interceptor.onError(error, mockHandler);
-      
+
       // Wait for the async logic inside onError to complete
       await Future.delayed(Duration(milliseconds: 100));
 
-      verify(() => mockSyncManager.scheduleRetry(any(that: isA<SyncTask>()))).called(1);
+      verify(() => mockSyncManager.scheduleRetry(any(that: isA<SyncTask>())))
+          .called(1);
       verify(() => mockHandler.resolve(any(that: isA<Response>()))).called(1);
     });
 

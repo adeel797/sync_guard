@@ -15,6 +15,7 @@ class SyncLogger {
 
   static void e(String message, [Object? error, StackTrace? stackTrace]) {
     if (!enabled) return;
-    dev.log('🔴 [SyncGuard] ERROR: $message', error: error, stackTrace: stackTrace);
+    dev.log('🔴 [SyncGuard] ERROR: $message',
+        error: error, stackTrace: stackTrace);
   }
 }
