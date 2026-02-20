@@ -15,11 +15,10 @@ class SyncGuardInterceptor extends Interceptor {
         err.type == DioExceptionType.sendTimeout ||
         err.type == DioExceptionType.connectionTimeout;
 
-    final isMutatingRequest =
-        err.requestOptions.method == 'POST' ||
-            err.requestOptions.method == 'PUT' ||
-            err.requestOptions.method == 'PATCH' ||
-            err.requestOptions.method == 'DELETE';
+    final isMutatingRequest = err.requestOptions.method == 'POST' ||
+        err.requestOptions.method == 'PUT' ||
+        err.requestOptions.method == 'PATCH' ||
+        err.requestOptions.method == 'DELETE';
 
     if (isNetworkError && isMutatingRequest) {
       try {
@@ -28,7 +27,8 @@ class SyncGuardInterceptor extends Interceptor {
           path: err.requestOptions.path,
           method: err.requestOptions.method,
           data: err.requestOptions.data,
-          headers: err.requestOptions.headers.map((k, v) => MapEntry(k, v.toString())),
+          headers: err.requestOptions.headers
+              .map((k, v) => MapEntry(k, v.toString())),
           queryParameters: err.requestOptions.queryParameters,
           createdAt: DateTime.now().millisecondsSinceEpoch,
         );

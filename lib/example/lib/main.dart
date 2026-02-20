@@ -6,7 +6,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final dio = Dio(BaseOptions(baseUrl: 'https://jsonplaceholder.typicode.com'));
-  final syncManager = SyncManager(dio);
+  final syncManager = SyncManager(DioSyncClient(dio));
 
   await syncManager.init();
   dio.interceptors.add(SyncGuardInterceptor(syncManager));

@@ -20,26 +20,30 @@ class SyncTask {
   });
 
   Map<String, dynamic> toMap() => {
-    'id': id,
-    'path': path,
-    'method': method,
-    'data': data,
-    'headers': headers,
-    'queryParameters': queryParameters,
-    'metadata': metadata,
-    'createdAt': createdAt,
-  };
+        'id': id,
+        'path': path,
+        'method': method,
+        'data': data,
+        'headers': headers,
+        'queryParameters': queryParameters,
+        'metadata': metadata,
+        'createdAt': createdAt,
+      };
 
   factory SyncTask.fromMap(Map<dynamic, dynamic> map) => SyncTask(
-    id: map['id'] as String,
-    path: map['path'] as String,
-    method: map['method'] as String,
-    data: map['data'],
-    headers: map['headers'] != null ? Map<String, String>.from(map['headers'] as Map) : null,
-    queryParameters: map['queryParameters'] != null
-        ? Map<String, dynamic>.from(map['queryParameters'] as Map)
-        : null,
-    metadata: map['metadata'] != null ? Map<String, dynamic>.from(map['metadata'] as Map) : null,
-    createdAt: map['createdAt'] as int,
-  );
+        id: map['id'] as String,
+        path: map['path'] as String,
+        method: map['method'] as String,
+        data: map['data'],
+        headers: map['headers'] != null
+            ? Map<String, String>.from(map['headers'] as Map)
+            : null,
+        queryParameters: map['queryParameters'] != null
+            ? Map<String, dynamic>.from(map['queryParameters'] as Map)
+            : null,
+        metadata: map['metadata'] != null
+            ? Map<String, dynamic>.from(map['metadata'] as Map)
+            : null,
+        createdAt: map['createdAt'] as int,
+      );
 }

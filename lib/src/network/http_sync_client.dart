@@ -12,15 +12,16 @@ class HttpSyncClient implements SyncClient {
   @override
   Future<SyncResponse> request(SyncTask task) async {
     final uri = Uri.parse('$baseUrl${task.path}').replace(
-      queryParameters: task.queryParameters?.map((k, v) => MapEntry(k, v.toString())),
+      queryParameters:
+          task.queryParameters?.map((k, v) => MapEntry(k, v.toString())),
     );
 
     final request = http.Request(task.method, uri);
-    
+
     if (task.headers != null) {
       request.headers.addAll(task.headers!);
     }
-    
+
     if (task.data != null) {
       if (task.data is String) {
         request.body = task.data;
