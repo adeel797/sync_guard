@@ -1,0 +1,24 @@
+name: sync_guard
+description: A robust, plug-and-play offline sync manager and connectivity guard for Flutter. Automatically queues failed mutating API requests and retries them with exponential backoff.
+version: 0.0.1
+repository: https://github.com/adeel797/sync_guard
+homepage: https://github.com/adeel797/sync_guard
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.9.1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  connectivity_plus: ^7.0.0
+  uuid: ^4.5.2
+  http: ^1.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  mocktail: ^1.0.4
